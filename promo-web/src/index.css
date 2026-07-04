@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  background: #f5f7fb;
+  color: #0b1f3a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 隐藏滚动条但可滚动 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+  }
+  .glass-dark {
+    background: rgba(11, 31, 58, 0.55);
+    backdrop-filter: blur(14px);
+  }
+}
+
+/* 滚动浮现 */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+[data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal-x='l'] {
+  transform: translateX(-40px);
+}
+[data-reveal-x='r'] {
+  transform: translateX(40px);
+}
+[data-reveal-x].in {
+  transform: none;
+}
+.rv-d1 {
+  transition-delay: 0.08s;
+}
+.rv-d2 {
+  transition-delay: 0.16s;
+}
+.rv-d3 {
+  transition-delay: 0.24s;
+}
+.rv-d4 {
+  transition-delay: 0.32s;
+}
+.rv-d5 {
+  transition-delay: 0.4s;
+}
+
+/* 渐变描边文字底 */
+.text-gradient {
+  background: linear-gradient(90deg, #2e5bff, #13c2c2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* marquee 悬停暂停 */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* 尊重减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
